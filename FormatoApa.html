@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formato APA</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --text: #222;
+      --card: #ffffffcc;
+      --accent: #ffd220d2;
+      --menu-bg: rgba(255,255,255,0.6);
+      --shadow: rgba(0,0,0,0.1);
+    }
+    body.dark {
+      --bg: #0f0f0f;
+      --text: #fff;
+      --card: #1a1a1acc;
+      --accent: #ffd220d2;
+      --menu-bg: rgba(30,30,30,0.6);
+      --shadow: rgba(255,255,255,0.05);
+    }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: var(--bg) url('https://blogs.unitec.mx/hubfs/Imported_Blog_Media/tips-para-usar-el-formato-apa-como-todo-un-experto-4-Dec-17-2022-06-10-25-1512-PM.jpg') fixed;
+      background-size: cover;
+      background-position: center;
+      color: var(--text);
+      transition: 0.5s;
+    }
+    #darkBtn {
+      position: fixed;
+      top: 20px;
+      right: 25px;
+      padding: 12px 20px;
+      font-size: 17px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background: var(--accent);
+      color: #000;
+      box-shadow: 0 4px 12px var(--shadow);
+      transition: 0.3s ease;
+      z-index: 1200;
+    }
+    #darkBtn:hover { transform: scale(1.05); }
+    #toggleBtn {
+      position: fixed;
+      top: 20px;
+      left: 25px;
+      font-size: 32px;
+      cursor: pointer;
+      padding: 10px 14px;
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 4px 15px var(--shadow);
+      z-index: 1200;
+    }
+    #toggleBtn:hover { transform: scale(1.05); }
+    #menu {
+      position: fixed;
+      top: 0;
+      left: -260px;
+      width: 260px;
+      height: 100%;
+      background: var(--menu-bg);
+      backdrop-filter: blur(20px);
+      padding-top: 90px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      box-shadow: 5px 0 25px var(--shadow);
+      transition: .3s ease;
+      z-index: 1100;
+    }
+    #menu.open { left: 0; }
+    .menu-link {
+      text-decoration: none;
+      color: var(--text);
+      padding: 14px 25px;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border-radius: 10px;
+      transition: .2s ease;
+    }
+    .menu-link img { width: 26px; }
+    .menu-link:hover { background: var(--accent); color: #000; }
+
+    .hero {
+      margin-left: 70px;
+      margin-top: 110px;
+      padding: 60px;
+      background: var(--accent);
+      border-radius: 25px;
+      box-shadow: 0 5px 25px var(--shadow);
+      width: calc(100% - 170px);
+      text-align: center;
+    }
+    .hero h1 { margin: 0; font-size: 42px; }
+    .hero p { margin-top: 10px; font-size: 20px; }
+
+    .resource-grid {
+      margin: 60px 90px;
+      display: flex;
+      justify-content: center;
+    }
+    .resource-card {
+      background: var(--card);
+      border-radius: 25px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+      overflow: hidden;
+      padding: 25px;
+      width: 650px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.3s;
+    }
+    .resource-card:hover {
+      transform: translateY(-5px) scale(1.02);
+    }
+    .resource-card h3 {
+      font-size: 40px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .resource-card iframe {
+      width: 100%;
+      height: 400px;
+      border-radius: 15px;
+      border: 1px solid #ccc;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    .download-btn {
+      margin-top: 20px;
+      background: var(--accent);
+      color: #000;
+      border: none;
+      padding: 14px 30px;
+      font-size: 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      transition: 0.3s;
+      text-decoration: none;
+    }
+    .download-btn:hover {
+      transform: scale(1.05);
+      background: #ffc107;
+    }
+
+    footer {
+      margin-top: 80px;
+      padding: 35px;
+      text-align: center;
+      background: var(--menu-bg);
+      backdrop-filter: blur(20px);
+      color: var(--text);
+      font-size: 18px;
+    }
+  </style>
+  <script>
+    function toggleMenu() { document.getElementById("menu").classList.toggle("open"); }
+    function toggleDarkMode() { document.body.classList.toggle("dark"); }
+  </script>
+</head>
+<body>
+  <button id="darkBtn" onclick="toggleDarkMode()">Modo oscuro / claro</button>
+  <div id="toggleBtn" onclick="toggleMenu()">☰</div>
+
+  <div id="menu">
+    <a class="menu-link" href="file:///C:/Users/enriq/Untitled-2.html"><img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png">Inicio</a>
+    <a class="menu-link" href="file:///C:/Users/enriq/Videos/videos.html"><img src="https://cdn-icons-png.flaticon.com/128/3204/3204323.png">Videos</a>
+    <a class="menu-link" href="file:///C:/Users/enriq/cuestinario.html"><img src="https://cdn-icons-png.flaticon.com/128/5228/5228593.png">Cuestionario</a>
+    <a class="menu-link" href="file:///C:/Users/enriq/Videos/Recursos.html#"><img src="https://cdn-icons-png.flaticon.com/512/942/942748.png">Recursos</a>
+    <a class="menu-link" href="file:///C:/Users/enriq/Videos/Acerca_de_nosotros.html"><img src="https://cdn-icons-png.flaticon.com/512/2983/2983783.png">Acerca de nosotros</a>
+  </div>
+
+  <div class="hero">
+    <h1>Formato APA</h1>
+    <p>Visualiza y descarga el documento directamente desde el recuadro.</p>
+  </div>
+
+  <div class="resource-grid">
+    <div class="resource-card">
+      <h3>Formato APA</h3>
+      <iframe src="https://drive.google.com/file/d/1pajAoQCp9CR8EvcmtDaCkh5ozdhaM43-/preview"></iframe>
+      <a class="download-btn" href="https://drive.google.com/uc?export=download&id=1pajAoQCp9CR8EvcmtDaCkh5ozdhaM43-" target="_blank">Descargar PDF</a>
+    </div>
+  </div>
+
+  <footer>© 2025 Plataforma Educativa – Todos los derechos reservados.</footer>
+</body>
+</html>

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuestionario Interactivo</title>
+<style>
+:root {
+  --bg: #f4f6fa;
+  --text: #222;
+  --card: #ffffff;
+  --accent: #ffd220d2;
+  --menu-bg: rgba(255,255,255,0.6);
+  --shadow: rgba(0,0,0,0.1);
+}
+body.dark {
+  --bg: #0f0f0f;
+  --text: #eee;
+  --card: #1a1a1a;
+  --accent: #ffd220d2;
+  --menu-bg: rgba(20,20,20,0.6);
+  --shadow: rgba(255,255,255,0.05);
+}
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: var(--bg) url('https://img.freepik.com/vector-gratis/apoyo-web-concepto-ayuda-fondo-signos-pregunta_1017-59786.jpg?semt=ais_hybrid&w=740&q=80') fixed;
+  background-size: cover;
+  color: var(--text);
+  transition: 0.5s;
+}
+#darkBtn {
+  position: fixed;
+  top: 20px;
+  right: 25px;
+  padding: 12px 20px;
+  font-size: 17px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  background: var(--accent);
+  box-shadow: 0 4px 12px var(--shadow);
+  z-index: 2000;
+  transition: transform 0.2s ease;
+}
+#darkBtn:hover { transform: scale(1.05); }
+#toggleBtn {
+  position: fixed;
+  top: 20px;
+  left: 25px;
+  font-size: 32px;
+  cursor: pointer;
+  padding: 10px 14px;
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: 0 4px 15px var(--shadow);
+  z-index: 2000;
+}
+#menu {
+  position: fixed;
+  top: 0;
+  left: -260px;
+  width: 260px;
+  height: 100%;
+  background: var(--menu-bg);
+  backdrop-filter: blur(20px);
+  padding-top: 90px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: 5px 0 25px var(--shadow);
+  transition: .3s ease;
+  z-index: 1900;
+}
+#menu.open { left: 0; }
+.menu-link {
+  padding: 14px 25px;
+  display: flex;
+  color: var(--text);
+  gap: 14px;
+  text-decoration: none;
+  font-size: 18px;
+  align-items: center;
+}
+.menu-link:hover {
+  background: var(--accent);
+  color: #000;
+}
+.menu-link img { width: 26px; }
+.hero {
+  margin-left: 70px;
+  margin-top: 110px;
+  padding: 60px;
+  background: var(--accent);
+  border-radius: 25px;
+  box-shadow: 0 5px 25px var(--shadow);
+  width: calc(100% - 170px);
+}
+.hero h1 { margin: 0; font-size: 42px; }
+.hero p { font-size: 20px; }
+.quiz-box {
+  margin: 80px auto;
+  width: 90%;
+  max-width: 700px;
+  background: var(--card);
+  padding: 40px;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px var(--shadow);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  animation: fadeIn 0.6s ease;
+}
+.progress {
+  height: 10px;
+  background: #cccccc8f;
+  border-radius: 10px;
+  margin-bottom: 25px;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  width: 0%;
+  border-radius: 10px;
+  transition: width 0.4s ease;
+}
+.question { font-size: 24px; margin-bottom: 20px; animation: fadeIn 0.5s ease; }
+.options label {
+  display: block;
+  padding: 12px;
+  background: var(--bg);
+  border-radius: 10px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+.options input { display: none; }
+.options label:hover { transform: scale(1.02); border-color: var(--accent); }
+.buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 25px;
+}
+button {
+  padding: 12px 22px;
+  background: var(--accent);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 18px;
+  transition: transform 0.2s ease;
+}
+button:hover { transform: scale(1.05); }
+#resultado {
+  font-size: 22px;
+  margin-top: 25px;
+  display: none;
+  text-align: center;
+  border-radius: 12px;
+  padding: 15px;
+  transition: all 0.5s ease;
+}
+#resultado.mensaje-final { animation: fadeIn 0.8s ease forwards; }
+.confeti {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  background-color: #ffd220;
+  top: -10px;
+  z-index: 9999;
+  opacity: 0.8;
+  border-radius: 50%;
+  animation-name: caer;
+  animation-duration: 3s;
+  animation-timing-function: linear;
+}
+@keyframes caer { to { transform: translateY(100vh) rotate(360deg); opacity: 0; } }
+@keyframes fadeIn { 0% { opacity: 0; transform: scale(0.95); } 100% { opacity: 1; transform: scale(1); } }
+.footer { margin-top: 120px; text-align: center; padding: 25px; font-size: 15px; color: var(--text); opacity: 0.9; }
+</style>
+</head>
+<body>
+
+<button id="darkBtn" onclick="toggleDarkMode()">Modo oscuro / claro</button>
+<div id="toggleBtn" onclick="toggleMenu()">☰</div>
+
+<div id="menu">
+  <a class="menu-link" href="file:///C:/Users/enriq/Untitled-2.html"><img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png">Inicio</a>
+  <a class="menu-link" href="file:///C:/Users/enriq/Videos/videos.html"><img src="https://cdn-icons-png.flaticon.com/128/3204/3204323.png">Videos</a>
+  <a class="menu-link" href="file:///C:/Users/enriq/cuestinario.html"><img src="https://cdn-icons-png.flaticon.com/128/5228/5228593.png">Cuestionario</a>
+  <a class="menu-link" href="file:///C:/Users/enriq/Videos/Recursos.html#"><img src="https://cdn-icons-png.flaticon.com/512/942/942748.png">Recursos</a>
+  <a class="menu-link" href="file:///C:/Users/enriq/Videos/Acerca_de_nosotros.html"><img src="https://cdn-icons-png.flaticon.com/512/2983/2983783.png">Acerca de nosotros</a>
+</div>
+
+<div class="hero">
+  <h1>Cuestionario Interactivo</h1>
+  <p>Responde una pregunta a la vez. Tu progreso se guarda automáticamente.</p>
+</div>
+
+<div class="quiz-box">
+  <div class="progress"><div class="progress-fill" id="progressBar"></div></div>
+  <h2 class="question" id="preguntaTexto"></h2>
+  <div class="options" id="opciones"></div>
+  <div class="buttons">
+    <button onclick="anterior()">Anterior</button>
+    <button onclick="siguiente()">Siguiente</button>
+  </div>
+  <div id="resultado"></div>
+  <div style="text-align:center; margin-top:20px;">
+    <button id="resetBtn" onclick="reiniciarQuiz()">Reiniciar Quiz</button>
+  </div>
+</div>
+
+<footer class="footer">© 2025 Todos los derechos reservados.</footer>
+
+<script>
+function toggleMenu(){ document.getElementById("menu").classList.toggle("open"); }
+function toggleDarkMode(){ document.body.classList.toggle("dark"); }
+
+const preguntas = [
+  { texto: "¿Qué característica distingue a un texto narrativo?", opciones: [{txt:"Relata hechos reales o ficticios", val:"a"}, {txt:"Explica conceptos científicos", val:"b"}, {txt:"Describe objetos sin acción", val:"c"}], correcta: "a" },
+  { texto: "¿Cuál es la finalidad del texto descriptivo?", opciones: [{txt:"Argumentar una postura", val:"a"}, {txt:"Explicar un proceso", val:"b"}, {txt:"Representar cómo es algo o alguien", val:"c"}], correcta: "c" },
+  { texto: "¿En qué tipo de texto se defiende una idea?", opciones: [{txt:"Narrativo", val:"a"}, {txt:"Argumentativo", val:"b"}, {txt:"Instructivo", val:"c"}], correcta: "b" },
+  { texto: "El aprendizaje es un proceso en el que:", opciones: [{txt:"Se memorizan datos sin comprenderlos", val:"a"}, {txt:"Se adquieren conocimientos y habilidades", val:"b"}, {txt:"Solo se observa sin practicar", val:"c"}], correcta: "b" },
+  { texto: "El aprendizaje significativo se logra cuando:", opciones: [{txt:"El alumno repite información", val:"a"}, {txt:"El alumno relaciona lo nuevo con conocimientos previos", val:"b"}, {txt:"Solo copia del pizarrón", val:"c"}], correcta: "b" },
+  { texto: "El aprendizaje es considerado un proceso:", opciones: [{txt:"Rápido y momentáneo", val:"a"}, {txt:"Lento y obligatorio", val:"b"}, {txt:"Continuo y permanente", val:"c"}], correcta: "c" },
+  { texto: "La netiqueta se refiere a:", opciones: [{txt:"Normas de conducta en internet", val:"a"}, {txt:"Reglas del aula física", val:"b"}, {txt:"Técnicas de programación", val:"c"}], correcta: "a" },
+  { texto: "Un ejemplo de buena netiqueta es:", opciones: [{txt:"Escribir todo en mayúsculas", val:"a"}, {txt:"Respetar opiniones ajenas", val:"b"}, {txt:"Enviar spam", val:"c"}], correcta: "b" },
+  { texto: "¿Por qué es importante usar netiqueta?", opciones: [{txt:"Para evitar malentendidos y conflictos", val:"a"}, {txt:"Para hacer tareas más rápido", val:"b"}, {txt:"Para hackear cuentas", val:"c"}], correcta: "a" },
+  { texto: "Una fuente confiable es aquella que:", opciones: [{txt:"No posee autor", val:"a"}, {txt:"Es verificada y respaldada", val:"b"}, {txt:"Solo aparece en redes sociales", val:"c"}], correcta: "b" },
+  { texto: "Un criterio para evaluar una página web es:", opciones: [{txt:"Color del fondo", val:"a"}, {txt:"Número de anuncios", val:"b"}, {txt:"Actualización y autoría", val:"c"}], correcta: "c" },
+  { texto: "Es importante revisar la fecha de publicación porque:", opciones: [{txt:"Los datos pueden no estar vigentes", val:"a"}, {txt:"Es opcional para todo tema", val:"b"}, {txt:"Sirve solo para entretenimiento", val:"c"}], correcta: "a" },
+  { texto: "Una cita textual corta en APA lleva:", opciones: [{txt:"Año y número de página", val:"a"}, {txt:"Solo el nombre del autor", val:"b"}, {txt:"Únicamente el título del libro", val:"c"}], correcta: "a" },
+  { texto: "Una referencia de libro en APA incluye:", opciones: [{txt:"Autor, año, título, editorial", val:"a"}, {txt:"Título, país, fecha", val:"b"}, {txt:"Solo el título", val:"c"}], correcta: "a" },
+  { texto: "APA se utiliza principalmente en:", opciones: [{txt:"Trabajos académicos y de investigación", val:"a"}, {txt:"Chats informales", val:"b"}, {txt:"Memes y redes sociales", val:"c"}], correcta: "a" },
+  { texto: "El plagio es:", opciones: [{txt:"Copiar ideas sin dar crédito", val:"a"}, {txt:"Editar un texto propio", val:"b"}, {txt:"Usar fuentes confiables", val:"c"}], correcta: "a" },
+  { texto: "Los derechos de autor protegen:", opciones: [{txt:"Obras originales", val:"a"}, {txt:"Mensajes de WhatsApp", val:"b"}, {txt:"Frases comunes", val:"c"}], correcta: "a" },
+  { texto: "Para evitar el plagio debes:", opciones: [{txt:"Copiar exactamente igual", val:"a"}, {txt:"Citar correctamente las fuentes", val:"b"}, {txt:"Usar fuentes anónimas", val:"c"}], correcta: "b" },
+  { texto: "La ética se refiere a:", opciones: [{txt:"Reglas personales y costumbres", val:"a"}, {txt:"Principios que guían el comportamiento correcto", val:"b"}, {txt:"Normas de tráfico", val:"c"}], correcta: "b" },
+  { texto: "Un código de ética profesional sirve para:", opciones: [{txt:"Guiar el comportamiento en el trabajo", val:"a"}, {txt:"Organizar vacaciones", val:"b"}, {txt:"Aprender matemáticas", val:"c"}], correcta: "a" },
+  { texto: "Un valor profesional importante es:", opciones: [{txt:"Responsabilidad", val:"a"}, {txt:"Pereza", val:"b"}, {txt:"Irrespeto", val:"c"}], correcta: "a" },
+  { texto: "Un dilema moral es:", opciones: [{txt:"Una discusión por dinero", val:"a"}, {txt:"Una situación con dos decisiones éticas en conflicto", val:"b"}, {txt:"Un problema matemático", val:"c"}], correcta: "b" },
+  { texto: "Los valores influyen en decisiones porque:", opciones: [{txt:"Obligan a elegir lo más fácil", val:"a"}, {txt:"Muestran lo que consideramos correcto", val:"b"}, {txt:"Evitan que decidamos", val:"c"}], correcta: "b" },
+  { texto: "Un ejemplo de decisión basada en valores es:", opciones: [{txt:"Copiar en un examen", val:"a"}, {txt:"Ser honesto aunque sea difícil", val:"b"}, {txt:"Ignorar responsabilidades", val:"c"}], correcta: "b" },
+  { texto: "La idea principal es:", opciones: [{txt:"El mensaje central del texto", val:"a"}, {txt:"Un dato sin importancia", val:"b"}, {txt:"Un ejemplo secundario", val:"c"}], correcta: "a" },
+  { texto: "Identificar palabras clave ayuda a:", opciones: [{txt:"Entender mejor la información", val:"a"}, {txt:"Leer más rápido sin comprender", val:"b"}, {txt:"Ignorar el contenido", val:"c"}], correcta: "a" },
+  { texto: "Una estrategia útil para comprender mejor es:", opciones: [{txt:"No hacer pausas", val:"a"}, {txt:"Subrayar ideas importantes", val:"b"}, {txt:"Leer sin atención", val:"c"}], correcta: "b" },
+  { texto: "La teoría de Gardner propone que:", opciones: [{txt:"Todos aprenden igual", val:"a"}, {txt:"Existen varios tipos de inteligencias", val:"b"}, {txt:"Solo la inteligencia lógica importa", val:"c"}], correcta: "b" },
+  { texto: "Un ejemplo de inteligencia múltiple es:", opciones: [{txt:"Lógico-matemática", val:"a"}, {txt:"Dormilona", val:"b"}, {txt:"Telepática", val:"c"}], correcta: "a" },
+  { texto: "Conocer tu tipo de inteligencia ayuda a:", opciones: [{txt:"Elegir mejores estrategias de estudio", val:"a"}, {txt:"Evitar aprender cosas nuevas", val:"b"}, {txt:"No mejorar tus habilidades", val:"c"}], correcta: "a" },
+];
+
+let index = 0;
+let respuestas = [];
+
+function guardarProgreso() {
+  localStorage.setItem("respuestasQuiz", JSON.stringify(respuestas));
+  localStorage.setItem("indexQuiz", index);
+}
+function cargarProgreso() {
+  const resp = JSON.parse(localStorage.getItem("respuestasQuiz"));
+  const idx = localStorage.getItem("indexQuiz");
+  if(resp) respuestas = resp;
+  if(idx) index = parseInt(idx);
+}
+
+function mostrarPregunta() {
+  const p = preguntas[index];
+  const opcionesDiv = document.getElementById("opciones");
+  document.getElementById("preguntaTexto").textContent = p.texto;
+  document.getElementById("resultado").style.display = "none";
+
+  let html = "";
+  p.opciones.forEach(o=>{
+    html += `<label><input type="radio" name="opcion" value="${o.val}"> ${o.txt}</label>`;
+  });
+  opcionesDiv.innerHTML = html;
+
+  if(respuestas[index]){
+    const sel = opcionesDiv.querySelector(`input[value="${respuestas[index]}"]`);
+    if(sel) sel.checked = true;
+  }
+
+  opcionesDiv.querySelectorAll("input").forEach(input=>{
+    input.addEventListener("change", ()=>{
+      if(input.value === p.correcta){
+        input.parentElement.style.backgroundColor = "#c8e6c9";
+      } else {
+        input.parentElement.style.backgroundColor = "#ffcdd2";
+      }
+      respuestas[index] = input.value;
+      guardarProgreso();
+    });
+  });
+
+  document.getElementById("progressBar").style.width = ((index+1)/preguntas.length)*100 + "%";
+}
+
+function siguiente() {
+  const sel = document.querySelector('input[name="opcion"]:checked');
+  if(sel) respuestas[index] = sel.value;
+  guardarProgreso();
+  if(index < preguntas.length - 1){
+    index++;
+    mostrarPregunta();
+  } else {
+    mostrarResultados();
+  }
+}
+
+function anterior() {
+  if(index > 0){
+    index--;
+    mostrarPregunta();
+  }
+}
+
+function mostrarResultados() {
+  let correctas = 0;
+  const opcionesDiv = document.getElementById("opciones");
+  preguntas.forEach((p,i)=>{
+    if(respuestas[i] === p.correcta) correctas++;
+  });
+
+  const res = document.getElementById("resultado");
+  res.style.display = "block";
+  res.classList.add("mensaje-final");
+
+  const porcentaje = (correctas / preguntas.length) * 100;
+  let mensaje = `✔ Correctas: ${correctas} / ${preguntas.length}<br>✘ Incorrectas: ${preguntas.length - correctas}<br><br>`;
+
+  if(porcentaje >= 80){
+    mensaje += "🎉 ¡Excelente! Has respondido correctamente la mayoría de las preguntas.";
+    res.style.background = "linear-gradient(90deg, #c8e6c9, #81c784)";
+    res.style.color = "#000";
+    lanzarConfeti();
+  } else {
+    mensaje += "💡 ¡No te desanimes! Puedes repasar y mejorar tus respuestas.";
+    res.style.background = "linear-gradient(90deg, #ffcdd2, #f48fb1)";
+    res.style.color = "#000";
+  }
+
+  res.innerHTML = mensaje;
+
+  preguntas.forEach((p,i)=>{
+    const labels = opcionesDiv.querySelectorAll("label");
+    labels.forEach(label=>{
+      const input = label.querySelector("input");
+      if(input.value === p.correcta){
+        label.style.backgroundColor = "#c8e6c9";
+      } else if(input.checked && input.value !== p.correcta){
+        label.style.backgroundColor = "#ffcdd2";
+      }
+      input.disabled = true;
+    });
+  });
+}
+
+function lanzarConfeti(){
+  for(let i=0;i<50;i++){
+    const confeti = document.createElement("div");
+    confeti.classList.add("confeti");
+    confeti.style.left = Math.random()*100 + "vw";
+    confeti.style.backgroundColor = `hsl(${Math.random()*360}, 100%, 50%)`;
+    confeti.style.width = confeti.style.height = Math.random()*8 + 4 + "px";
+    confeti.style.animationDuration = 2 + Math.random()*2 + "s";
+    document.body.appendChild(confeti);
+    setTimeout(()=>{ confeti.remove(); }, 3000);
+  }
+}
+
+function reiniciarQuiz() {
+  if(confirm("¿Quieres reiniciar el cuestionario? Se borrarán todas tus respuestas.")){
+    respuestas = [];
+    index = 0;
+    localStorage.clear();
+    mostrarPregunta();
+  }
+}
+
+window.onload = function() {
+  cargarProgreso();
+  mostrarPregunta();
+};
+</script>
+</body>
+</html>

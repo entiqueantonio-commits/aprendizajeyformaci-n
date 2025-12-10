@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acerca de Nosotros</title>
+
+<style>
+/* ---------------- VARIABLES DE COLOR ---------------- */
+:root {
+  --bg: #f4f6fa;
+  --text: #222;
+  --card: #ffffff;
+  --accent: #ffd220d2;
+  --menu-bg: rgba(255,255,255,0.6);
+  --shadow: rgba(0,0,0,0.1);
+  --input-bg: #fff;
+  --input-text: #000;
+}
+body.dark {
+  --bg: #0f0f0f;
+  --text: #eee;
+  --card: #1a1a1a;
+  --accent: #ffd220d2;
+  --menu-bg: rgba(20,20,20,0.6);
+  --shadow: rgba(255,255,255,0.05);
+  --input-bg: #2a2a2a;
+  --input-text: #fff;
+}
+
+/* ---------------- BODY ---------------- */
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: var(--bg) url('https://www.loma.org/siteassets/about/aboutusbillboard.jpg') fixed;
+  background-size: cover;
+  color: var(--text);
+  transition: 0.5s;
+}
+
+/* ---------------- BOTÓN MODO OSCURO ---------------- */
+#darkBtn {
+  position: fixed;
+  top: 20px;
+  right: 25px;
+  padding: 12px 20px;
+  font-size: 17px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  background: var(--accent);
+  box-shadow: 0 4px 12px var(--shadow);
+  z-index: 2000;
+}
+#darkBtn:hover { transform: scale(1.05); }
+
+/* ---------------- MENU ---------------- */
+#toggleBtn {
+  position: fixed;
+  top: 20px;
+  left: 25px;
+  font-size: 32px;
+  cursor: pointer;
+  padding: 10px 14px;
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: 0 4px 15px var(--shadow);
+  z-index: 2000;
+}
+#toggleBtn:hover { transform: scale(1.05); }
+
+#menu {
+  position: fixed;
+  top: 0;
+  left: -260px;
+  width: 260px;
+  height: 100%;
+  background: var(--menu-bg);
+  backdrop-filter: blur(20px);
+  padding-top: 90px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: 5px 0 25px var(--shadow);
+  transition: .3s ease;
+  z-index: 1900;
+}
+#menu.open { left: 0; }
+
+.menu-link {
+  padding: 14px 25px;
+  display: flex;
+  color: var(--text);
+  gap: 14px;
+  text-decoration: none;
+  font-size: 18px;
+  align-items: center;
+}
+.menu-link:hover {
+  background: var(--accent);
+  color: #000;
+}
+.menu-link img { width: 26px; }
+
+/* ---------------- HERO ---------------- */
+.hero {
+  margin-left: 70px;
+  margin-top: 110px;
+  padding: 60px;
+  background: var(--accent);
+  border-radius: 25px;
+  box-shadow: 0 5px 25px var(--shadow);
+  width: calc(100% - 170px);
+}
+.hero h1 { margin: 0; font-size: 42px; }
+
+/* ---------------- CUADRO PRINCIPAL ---------------- */
+.info-box {
+  margin: 80px auto;
+  width: 90%;
+  max-width: 900px;
+  background: var(--card);
+  padding: 50px;
+  border-radius: 25px;
+  border: 3px solid var(--accent);
+  box-shadow: 0 10px 30px var(--shadow);
+  animation: fadeIn .6s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------------- FORMULARIO ---------------- */
+form {
+  margin: 40px auto 100px;
+  width: 90%;
+  max-width: 800px;
+  background: var(--card);
+  padding: 50px;
+  border-radius: 25px;
+  box-shadow: 0 10px 30px var(--shadow);
+  border: 3px solid var(--accent);
+  animation: fadeIn .6s ease;
+  transition: .3s ease;
+}
+
+label {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+input, textarea {
+  width: 100%;
+  padding: 14px;
+  font-size: 16px;
+  margin-top: 10px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  border: 2px solid var(--accent);
+  background: var(--input-bg);
+  color: var(--input-text);
+  transition: .3s ease;
+}
+
+button[type="submit"] {
+  background: var(--accent);
+  padding: 15px 26px;
+  font-size: 18px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 4px 12px var(--shadow);
+}
+button[type="submit"]:hover {
+  transform: scale(1.05);
+}
+
+/* Mensaje de agradecimiento */
+#thankYou {
+  display: none;
+  margin-top: 20px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+  text-align: center;
+  animation: fadeIn .6s ease;
+}
+
+/* ---------------- FOOTER ---------------- */
+footer {
+  text-align:center;
+  padding:20px;
+  margin-top:60px;
+  font-size:15px;
+  color:var(--text);
+  background:var(--menu-bg);
+  backdrop-filter:blur(8px);
+  border-top:2px solid var(--accent);
+}
+</style>
+</head>
+<body>
+
+<!-- BOTÓN MODO OSCURO -->
+<button id="darkBtn" onclick="toggleDarkMode()">Modo oscuro / claro</button>
+<div id="toggleBtn" onclick="toggleMenu()">☰</div>
+
+<!-- MENU -->
+<div id="menu">
+  <a class="menu-link" href="file:///C:/Users/enriq/Untitled-2.html"><img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png">Inicio</a>
+  <a class="menu-link" href="file:///C:/Users/enriq/Videos/videos.html"><img src="https://cdn-icons-png.flaticon.com/128/3204/3204323.png">Videos</a>
+  <a class="menu-link" href="file:///C:/Users/enriq/cuestinario.html"><img src="https://cdn-icons-png.flaticon.com/128/5228/5228593.png">Cuestionario</a>
+  <a class="menu-link" href="file:///C:/Users/enriq/Videos/Recursos.html#"><img src="https://cdn-icons-png.flaticon.com/512/942/942748.png">Recursos</a>
+  <a class="menu-link" href="file:///C:/Users/enriq/Videos/Acerca_de_nosotros.html"><img src="https://cdn-icons-png.flaticon.com/512/2983/2983783.png">Acerca de nosotros</a>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Acerca de Nosotros</h1>
+</div>
+
+<!-- CUADRO PRINCIPAL -->
+<div class="info-box">
+  <h2>¿Quiénes Somos?</h2>
+  <p>
+    Somos una plataforma dedicada a apoyar el aprendizaje mediante herramientas visuales,
+    cuestionarios interactivos y recursos educativos modernos. Nuestro objetivo es ofrecer una
+    experiencia clara, atractiva y accesible para todos los estudiantes, esta información viene 
+    de la materia de Aprendizaje y Formación, lo que buscamos es el entendimiento de los temas 
+    que se brindan en las clases. 
+    Toda esta información esta brindada por el profesor que inparte la materia en un formato PDF,
+    que se encuentra en el apartado de "recursos" donde ahi podras descargar el documento o echale
+    un pequeño vistazo, si es de tu interees algun tema.
+  </p>
+</div>
+
+<!-- FORMULARIO DE CONTACTO -->
+<form id="contactForm">
+  <h2 style="margin-top:0;">Contáctanos</h2>
+
+  <label>Nombre:</label>
+  <input type="text" required>
+
+  <label>Correo:</label>
+  <input type="email" required>
+
+  <label>Mensaje:</label>
+  <textarea rows="4" required></textarea>
+
+  <button type="submit">Enviar</button>
+
+  <div id="thankYou">¡Gracias! Tu mensaje ha sido enviado correctamente.</div>
+</form>
+
+<!-- FOOTER -->
+<footer>
+  © 2025 Todos los derechos reservados.
+</footer>
+
+<script>
+function toggleMenu(){ document.getElementById("menu").classList.toggle("open"); }
+function toggleDarkMode(){ document.body.classList.toggle("dark"); }
+
+/* Mostrar mensaje de agradecimiento */
+document.getElementById("contactForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  document.getElementById("thankYou").style.display = "block";
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Plataforma Educativa Aprendizaje y Formaciòn</title>
+
+<style>
+:root {
+  --bg: #f5f5f5;
+  --text: #222;
+  --card-bg: rgba(255, 255, 255, 0.88);
+  --glass-bg: rgba(255, 255, 255, 0.25);
+  --yellow: #ffd220d2;
+  --shadow: rgba(0, 0, 0, 0.18);
+}
+
+.dark {
+  --bg: #1a1a1a;
+  --text: #ffffff;
+  --card-bg: rgba(40, 40, 40, 0.85);
+  --glass-bg: rgba(50, 50, 50, 0.45);
+  --yellow: #ffd220d2;
+  --shadow: rgba(0, 0, 0, 0.092);
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: var(--bg) url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1600&q=80') fixed;
+  background-size: cover;
+  color: var(--text);
+  transition: 0.5s;
+}
+
+/* ---------------- MENU ---------------- */
+#menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 300px;
+  height: 100vh;
+  background: var(--glass-bg);
+  backdrop-filter: blur(25px);
+  border-right: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 20px 25px;
+  transform: translateX(-110%);
+  transition: transform 0.4s ease, box-shadow 0.3s;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+}
+
+#menu.open {
+  transform: translateX(0);
+  box-shadow: 0 0 30px var(--shadow);
+}
+
+#toggleBtn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  width: 65px;
+  height: 65px;
+  background: var(--glass-bg);
+  border-radius: 18px;
+  backdrop-filter: blur(20px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 32px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  z-index: 1200;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.menu-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  margin-bottom: 16px;
+  color: var(--text);
+  text-decoration: none;
+  backdrop-filter: blur(8px);
+  transition: 0.3s;
+}
+
+.menu-link:hover {
+  transform: translateX(10px) scale(1.03);
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.menu-link img {
+  width: 30px;
+  opacity: 0.9;
+}
+
+/* ---------------- BOTON CLARO/OSCURO ---------------- */
+#darkToggleStandalone {
+  position: fixed;
+  top:20px;
+  right:20px;
+  padding:14px 20px;
+  border-radius:14px;
+  background:rgba(255,255,255,0.35);
+  backdrop-filter:blur(10px);
+  border:none;
+  cursor:pointer;
+  font-size:17px;
+  color:var(--text);
+  z-index:1300;
+}
+#darkToggleStandalone:hover {
+  background:rgba(255, 255, 255, 0.318);
+}
+
+/* ---------------- HERO ---------------- */
+.hero {
+  margin-left: 120px;
+  margin-top: 100px;
+  width: 80%;
+  padding: 130px 110px;
+  background: var(--yellow);
+  border-radius: 45px;
+  box-shadow: 0 25px 40px var(--shadow);
+}
+
+.hero h1 {
+  font-size: 58px;
+}
+
+.hero p {
+  font-size: 24px;
+  max-width: 780px;
+}
+
+/* ---------------- CUADROS PRINCIPALES ---------------- */
+.cards-container {
+  margin: 70px 100px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 32px;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: 25px;
+  padding: 30px;
+  text-align: center;
+  min-height: 260px;
+  box-shadow: 0 15px 35px var(--shadow);
+  transition: 0.3s;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.card img {
+  width: 100px;
+  height: 100px;
+  border-radius: 16px;
+  margin-bottom: 20px;
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 30px 45px var(--shadow);
+}
+
+/* ---------------- SECCIONES DE TEXTO + IMAGEN ---------------- */
+.section {
+  display: flex;
+  gap: 50px;
+  align-items: center;
+  margin: 100px;
+}
+
+.section img {
+  width: 48%;
+  border-radius: 26px;
+  box-shadow: 0 18px 40px var(--shadow);
+}
+
+.section-text-box {
+  width: 48%;
+  padding: 40px;
+  background: var(--card-bg);
+  border-radius: 24px;
+  box-shadow: 0 18px 40px var(--shadow);
+  font-size: 22px;
+  line-height: 1.6;
+}
+
+/* ---------------- FOOTER ---------------- */
+footer {
+  margin-top: 150px;
+  padding: 45px;
+  text-align: center;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  color: var(--text);
+  font-size: 18px;
+}
+</style>
+
+<script>
+function toggleMenu() {
+  document.getElementById("menu").classList.toggle("open");
+}
+
+function toggleDarkMode() {
+  document.body.classList.toggle("dark");
+}
+</script>
+
+<body>
+<button id="darkToggleStandalone" onclick="toggleDarkMode()">Modo oscuro / claro</button>
+<div id="toggleBtn" onclick="toggleMenu()">☰</div>
+
+<div id="menu">
+  <a class="menu-link" href="#"><img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png">Inicio</a>
+  <a class="menu-link" href="file:///C:/Users/enriq/Videos/videos.html"><img src="https://cdn-icons-png.flaticon.com/128/3204/3204323.png">Videos</a>
+  <a class="menu-link" href="file:///C:/Users/enriq/cuestinario.html"><img src="https://cdn-icons-png.flaticon.com/128/5228/5228593.png">Cuestionario</a>
+  <a class="menu-link" href="file:///C:/Users/enriq/Videos/Recursos.html#"><img src="https://cdn-icons-png.flaticon.com/512/942/942748.png">Recursos</a>
+  <a class="menu-link" href="file:///C:/Users/enriq/Videos/Acerca_de_nosotros.html"><img src="https://cdn-icons-png.flaticon.com/512/2983/2983783.png">Acerca de nosotros</a>
+</div>
+
+<div class="hero">
+  <h1>Bienvenido a tu Plataforma Educativa </h1>
+  <p>Una experiencia educativa moderna, visual, totalmente optimizada. Sobre temas de la materia Aprendizaje y Formaciòn.</p>
+</div>
+
+<div class="cards-container">
+  <a class="card" href="file:///C:/Users/enriq/Videos/Tipos_de_Textos.html">
+    <img src="https://cdn-icons-png.flaticon.com/128/1350/1350282.png">
+    <h3>TIPOS DE TEXTOS</h3>
+  </a>
+  <a class="card" href="file:///C:/Users/enriq/Aprendizaje.html">
+    <img src="https://cdn-icons-png.flaticon.com/128/14274/14274492.png">
+    <h3>¿QUÉ ES EL APRENDIZAJE?</h3>
+  </a>
+  <a class="card" href="file:///C:/Users/enriq/Netiquetas.html">
+    <img src="https://cdn-icons-png.flaticon.com/128/3093/3093839.png">
+    <h3>NETIQUETAS — PUNTOS CLAVE</h3>
+  </a>
+  <a class="card" href="file:///C:/Users/enriq/Busqueda.html">
+    <img src="https://cdn-icons-png.flaticon.com/128/6213/6213439.png">
+    <h3>BÚSQUEDA Y EVALUACIÓN DE INFORMACIÓN</h3>
+  </a>
+  <a class="card" href="file:///C:/Users/enriq/FormatoApa.html">
+    <img src="https://cdn-icons-png.flaticon.com/128/14929/14929142.png">
+    <h3>FORMATO APA 7</h3>
+  </a>
+  <a class="card" href="file:///C:/Users/enriq/Plagio.html">
+    <img src="https://cdn-icons-png.flaticon.com/128/5094/5094469.png">
+    <h3>DERECHOS DE AUTOR Y PLAGIO</h3>
+  </a>
+  <a class="card" href="file:///C:/Users/enriq/%C3%8AticaMoral.html">
+    <img src="https://cdn-icons-png.flaticon.com/128/2994/2994536.png">
+    <h3>ÉTICA, MORAL Y PROFESIÓNAL</h3>
+  </a>
+  <a class="card" href="file:///C:/Users/enriq/Videos/Dilemas.html">
+    <img src="https://cdn-icons-png.flaticon.com/128/1553/1553242.png">
+    <h3>VALORES, DILEMAS Y DECISIONES</h3>
+  </a>
+  <a class="card" href="file:///C:/Users/enriq/Videos/Comprensi%C3%B2n.html">
+    <img src="https://cdn-icons-png.flaticon.com/128/14993/14993468.png">
+    <h3>COMPRENSIÓN LECTORA</h3>
+  </a>
+  <a class="card" href="file:///C:/Users/enriq/Inteligencias.html">
+    <img src="https://cdn-icons-png.flaticon.com/128/14702/14702473.png">
+    <h3>INTELIGENCIAS MULTIPLES</h3>
+  </a>
+</div>
+
+<!-- SECCIONES TEXTO + IMAGEN (manteniendo todas) -->
+<div class="section">
+  <img src="https://educapedia.org/wp-content/uploads/2024/02/La-formacion-civica-y-etica-en-el-desarrollo-social-y-personal.jpg">
+  <div class="section-text-box">
+    <h2>Aprendizaje Interactivo</h2>
+    Explora recursos diseñados para potenciar tu experiencia con actividades dinámicas, retos visuales y contenidos estructurados.
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-text-box">
+    <h2>Contenido de Alta Calidad</h2>
+    Material educativo verificado, con imágenes ampliadas y explicaciones claras para que estudies con total confianza.
+  </div>
+  <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80">
+</div>
+
+<div class="section">
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFQga80eTJxeJtnWZse1WDLar1STxXmfdQhyE9HgXHOja-lUm4rDCx36cC9kcT5M-RMRo&usqp=CAU">
+  <div class="section-text-box">
+    <h2>Aprendizaje Dinámico</h2>
+    <p>Contenido visual, práctico y diseñado para mantener la atención sin esfuerzo. Material interactivo que se adapta al ritmo del estudiante.</p>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-text-box">
+    <h2>Explora Nuevos Retos</h2>
+    <p>Recursos actualizados, actividades inteligentes y guías paso a paso para profundizar en cada área del conocimiento.</p>
+  </div>
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLDXtxRTNunilPyhK3PutJtYuXOQVvC4UnIg&s">
+</div>
+
+<footer>
+© 2025 Plataforma Premium — Todos los derechos reservados
+</footer>
+</body>
+</html>

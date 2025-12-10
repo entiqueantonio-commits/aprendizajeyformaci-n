@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Videos Educativos</title>
+<style>
+:root {
+  --bg: #f4f6fa;
+  --text: #222;
+  --card: #ffffff80;
+  --accent: #ffd220d2;
+  --menu-bg: rgba(255,255,255,0.6);
+  --shadow: rgba(0,0,0,0.1);
+}
+body.dark {
+  --bg: #0f0f0f;
+  --text: #fff;
+  --card: #1a1a1a89;
+  --accent: #ffd220d2;
+  --menu-bg: rgba(30,30,30,0.6);
+  --shadow: rgba(255,255,255,0.05);
+}
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: var(--bg) url('https://cdn.pixabay.com/video/2016/09/13/5192-183786490_tiny.jpg') fixed;
+  background-size: cover;
+  color: var(--text);
+  transition: 0.5s;
+}
+#darkBtn {
+  position: fixed;
+  top: 20px;
+  right: 25px;
+  padding: 12px 20px;
+  font-size: 17px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  background: var(--accent);
+  color: #000;
+  box-shadow: 0 4px 12px var(--shadow);
+  transition: 0.3s ease;
+  z-index: 1200;
+}
+#darkBtn:hover { transform: scale(1.05); }
+#toggleBtn {
+  position: fixed;
+  top: 20px;
+  left: 25px;
+  font-size: 32px;
+  cursor: pointer;
+  padding: 10px 14px;
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: 0 4px 15px var(--shadow);
+  z-index: 1200;
+}
+#toggleBtn:hover { transform: scale(1.05); }
+#menu {
+  position: fixed;
+  top: 0;
+  left: -260px;
+  width: 260px;
+  height: 100%;
+  background: var(--menu-bg);
+  backdrop-filter: blur(20px);
+  padding-top: 90px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: 5px 0 25px var(--shadow);
+  transition: .3s ease;
+  z-index: 1100;
+}
+#menu.open { left: 0; }
+.menu-link {
+  text-decoration: none;
+  color: var(--text);
+  padding: 14px 25px;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-radius: 10px;
+  transition: .2s ease;
+}
+.menu-link img { width: 26px; }
+.menu-link:hover { background: var(--accent); color: #000; }
+.hero {
+  margin-left: 70px;
+  margin-top: 110px;
+  padding: 60px;
+  background: var(--accent);
+  border-radius: 25px;
+  box-shadow: 0 5px 25px var(--shadow);
+  width: calc(100% - 170px);
+}
+.hero h1 { margin: 0; font-size: 42px; }
+.hero p { margin-top: 10px; font-size: 20px; }
+.video-grid {
+  margin: 80px 90px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 40px;
+}
+.video-card {
+  background: var(--card);
+  padding: 0;
+  border-radius: 18px;
+  box-shadow: 0 10px 25px var(--shadow);
+  transition: 0.3s ease;
+  overflow: hidden;
+  position: relative;
+}
+.video-card img {
+  width: 100%;
+  display: block;
+  cursor: pointer;
+}
+.video-card h3, .video-card p {
+  margin: 10px 18px;
+}
+.video-card button {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--accent);
+  border: none;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px var(--shadow);
+  transition: 0.3s;
+}
+.video-card button:hover { transform: translate(-50%, -50%) scale(1.05); }
+
+/* MODAL */
+#videoModal {
+  display: none;
+  position: fixed;
+  top:0; left:0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.85);
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 2000;
+  color: white;
+}
+#videoModal .modal-content {
+  width: 80%;
+  max-width: 1000px;
+  text-align: center;
+}
+#videoModal iframe {
+  width: 100%;
+  height: 500px;
+  border-radius: 15px;
+  margin-top: 20px;
+}
+#videoModal span {
+  position: absolute;
+  top: 20px;
+  right: 40px;
+  font-size: 40px;
+  color: white;
+  cursor: pointer;
+}
+#videoModal h2 { margin: 0; font-size: 28px; }
+#videoModal p { font-size: 18px; margin-top: 8px; }
+footer {
+  margin-top: 120px;
+  padding: 45px;
+  text-align: center;
+  background: var(--menu-bg);
+  backdrop-filter: blur(20px);
+  color: var(--text);
+  font-size: 18px;
+}
+</style>
+<script>
+function toggleMenu() { document.getElementById("menu").classList.toggle("open"); }
+function toggleDarkMode() { document.body.classList.toggle("dark"); }
+function openModal(url, title, desc) {
+  document.getElementById('modalVideo').src = url;
+  document.getElementById('modalTitle').innerText = title;
+  document.getElementById('modalDesc').innerText = desc;
+  document.getElementById('videoModal').style.display = 'flex';
+}
+function closeModal() {
+  document.getElementById('modalVideo').src = '';
+  document.getElementById('videoModal').style.display = 'none';
+}
+</script>
+</head>
+<body>
+<button id="darkBtn" onclick="toggleDarkMode()">Modo oscuro / claro</button>
+<div id="toggleBtn" onclick="toggleMenu()">☰</div>
+<div id="menu">
+  <a class="menu-link" href="file:///C:/Users/enriq/Untitled-2.html"><img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png">Inicio</a>
+  <a class="menu-link" href="file:///C:/Users/enriq/Videos/videos.html"><img src="https://cdn-icons-png.flaticon.com/128/3204/3204323.png">Videos</a>
+  <a class="menu-link" href="file:///C:/Users/enriq/cuestinario.html"><img src="https://cdn-icons-png.flaticon.com/128/5228/5228593.png">Cuestionario</a>
+  <a class="menu-link" href="file:///C:/Users/enriq/Videos/Recursos.html#"><img src="https://cdn-icons-png.flaticon.com/512/942/942748.png">Recursos</a>
+  <a class="menu-link" href="file:///C:/Users/enriq/Videos/Acerca_de_nosotros.html"><img src="https://cdn-icons-png.flaticon.com/512/2983/2983783.png">Acerca de nosotros</a>
+</div>
+
+<div class="hero">
+  <h1>Videos Educativos</h1>
+  <p>Haz clic en cualquier video para verlo en la misma página.</p>
+</div>
+
+<div class="video-grid">
+
+<!-- Ejemplo de 10 cuadros -->
+<div class="video-card">
+  <img src="https://img.youtube.com/vi/tMP1lds7pLM/hqdefault.jpg">
+  <button onclick="openModal('https://www.youtube.com/embed/tMP1lds7pLM','TIPOS DE TEXTOS','Descubre las distintas formas de expresar ideas: narrativos, descriptivos, argumentativos y más, con ejemplos claros para cada uno.')">Ver Video</button>
+  <h3>TIPPOS DE TEXTOS</h3>
+  <p>"Descubre las distintas formas de expresar ideas: narrativos, descriptivos, argumentativos y más, con ejemplos claros para cada uno."</p>
+</div>
+
+<div class="video-card">
+  <img src="https://img.youtube.com/vi/kpxxUlVbAyQ/hqdefault.jpg">
+  <button onclick="openModal('https://www.youtube.com/embed/kpxxUlVbAyQ','¿QUÉ ES EL APRENDIZAJE?','Proceso de adquirir conocimientos y habilidades para la vida diaria.')">Ver Video</button>
+  <h3>¿QUÉ ES EL APRENDIZAJE?</h3>
+  <p>Proceso de adquirir conocimientos y habilidades para la vida diaria..</p>
+</div>
+
+<div class="video-card">
+  <img src="https://img.youtube.com/vi/Ap-SnjO8-hI/hqdefault.jpg">
+  <button onclick="openModal('https://www.youtube.com/embed/Ap-SnjO8-hI','NETIQUETA — PUNTOS CLAVE','Las netiquetas son un conjunto de normas de comportamiento que debemos seguir al comunicarnos en internet, garantizando respeto y cortesía.')">Ver Video</button>
+  <h3>NETIQUETA — PUNTOS CLAVE</h3>
+  <p>Las netiquetas son un conjunto de normas de comportamiento que debemos seguir al comunicarnos en internet, garantizando respeto y cortesía..</p>
+</div>
+
+<div class="video-card">
+  <img src="https://img.youtube.com/vi/0bevKs-uyHg/hqdefault.jpg">
+  <button onclick="openModal('https://www.youtube.com/embed/0bevKs-uyHg','BÚSQUEDA Y EVALUACIÓN DE INFORMACIÓN','Localizar y seleccionar datos confiables para aprender o tomar decisiones.')">Ver Video</button>
+  <h3>BÚSQUEDA Y EVALUACIÓN DE INFORMACIÓN</h3>
+  <p>Localizar y seleccionar datos confiables para aprender o tomar decisiones..</p>
+</div>
+
+<div class="video-card">
+  <img src="https://img.youtube.com/vi/D5s116RonB8/hqdefault.jpg">
+  <button onclick="openModal('https://www.youtube.com/embed/D5s116RonB8','FORMATO APA 7 ','Es un conjunto de normas para citar y referenciar fuentes en trabajos académicos, garantizando claridad, uniformidad y credibilidad.')">Ver Video</button>
+  <h3>FORMATO APA 7 </h3>
+  <p>Es un conjunto de normas para citar y referenciar fuentes en trabajos académicos, garantizando claridad, uniformidad y credibilidad.</p>
+</div>
+
+<div class="video-card">
+  <img src="https://img.youtube.com/vi/j104xKRpJq8/hqdefault.jpg">
+  <button onclick="openModal('https://www.youtube.com/embed/j104xKRpJq8','DERECHO DE AUTOR Y PLAGIO','Conjunto de normas para citar y referenciar fuentes en trabajos académicos, garantizando claridad, consistencia y credibilidad.')">Ver Video</button>
+  <h3>DERECHO DE AUTOR Y PLAGIO</h3>
+  <p>Conjunto de normas para citar y referenciar fuentes en trabajos académicos, garantizando claridad, consistencia y credibilidad.</p>
+</div>
+
+<div class="video-card">
+  <img src="https://img.youtube.com/vi/nRwPI5gW9-4/hqdefault.jpg">
+  <button onclick="openModal('https://www.youtube.com/embed/nRwPI5gW9-4','ÉTICA, MORAL Y PROFESIÓNAL','Actuar con integridad y responsabilidad, respetando normas y valores en la vida personal y laboral.')">Ver Video</button>
+  <h3>ÉTICA, MORAL Y PROFESIÓNAL</h3>
+  <p>Actuar con integridad y responsabilidad, respetando normas y valores en la vida personal y laboral.</p>
+</div>
+
+<div class="video-card">
+  <img src="https://img.youtube.com/vi/w9RbafyUTdk/hqdefault.jpg">
+  <button onclick="openModal('https://www.youtube.com/embed/w9RbafyUTdk','Los valores orientan nuestras decisiones frente a dilemas, fomentando acciones responsables y éticas.')">Ver Video</button>
+  <h3>VALORES, DILEMAS Y DECISIONES</h3>
+  <p>Los valores orientan nuestras decisiones frente a dilemas, fomentando acciones responsables y éticas..</p>
+</div>
+
+<div class="video-card">
+  <img src="https://img.youtube.com/vi/jvqQ17yb1rY/hqdefault.jpg">
+  <button onclick="openModal('https://www.youtube.com/embed/jvqQ17yb1rY','COMPRENSIÓN LECTORA','Es la habilidad de entender, interpretar y analizar textos, identificando ideas clave y relacionando información para un aprendizaje efectivo.')">Ver Video</button>
+  <h3>COMPRENSIÓN LECTORA</h3>
+  <p>Es la habilidad de entender, interpretar y analizar textos, identificando ideas clave y relacionando información para un aprendizaje efectivo.</p>
+</div>
+
+<div class="video-card">
+  <img src="https://img.youtube.com/vi/N7cbzje3Rb4/hqdefault.jpg">
+  <button onclick="openModal('https://www.youtube.com/embed/N7cbzje3Rb4','INTELIGENCIAS MULTIPLIES','Cada persona tiene distintas habilidades y formas de aprender, fomentando un aprendizaje integral.')">Ver Video</button>
+  <h3>INTELIGENCIAS MULTIPLIES</h3>
+  <p>Cada persona tiene distintas habilidades y formas de aprender, fomentando un aprendizaje integral.</p>
+</div>
+
+</div>
+
+<!-- MODAL -->
+<div id="videoModal" onclick="closeModal()">
+  <span>&times;</span>
+  <div class="modal-content">
+    <h2 id="modalTitle"></h2>
+    <p id="modalDesc"></p>
+    <iframe id="modalVideo" src="" frameborder="0" allowfullscreen></iframe>
+  </div>
+</div>
+
+<footer>© 2025 Plataforma Educativa – Todos los derechos reservados.</footer>
+</body>
+</html>
